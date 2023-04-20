@@ -1,6 +1,6 @@
 # Table
 ## member
-- id: 회원 고유 번호
+- id: 회원 고유 번호 (PK)
 - email: 회원 이메일 주소 (UNIQUE 제약 조건)
 - password: 회원 비밀번호
 - name: 회원 이름
@@ -9,8 +9,8 @@
 - deleted_at: 회원 삭제 일시
 
 ## problem
-- id: 문제 고유 번호
-- author_id: 문제 작성자의 회원 고유 번호 (member 테이블의 id 속성과 연결된 외래키)
+- id: 문제 고유 번호 (PK)
+- member_id: 문제 작성자의 회원 고유 번호 (FK)
 - question: 문제 내용
 - answer: 문제 정답
 - type: 문제 유형 (선다형, OX형, 단답형, 서술형 등)
@@ -19,10 +19,10 @@
 - deleted_at: 문제 삭제 일시
 
 ## choice
-- id: 보기 고유 번호
-- problem_id: 보기가 속한 문제의 고유 번호 (problem 테이블의 id 속성과 연결된 외래키)
+- id: 보기 고유 번호 (PK)
+- problem_id: 보기가 속한 문제의 고유 번호 (FK)
 - choice: 보기 내용
-- is_correct: 보기가 정답인지 여부 (정답이면 true, 오답이면 false로 저장)
+- is_correct: 보기가 정답인지 여부 (Boolean)
 - created_at: 회원 가입 일시 (기본값: 현재 시각)
 - updated_at: 회원 수정 일시
 - deleted_at: 회원 삭제 일시
@@ -60,9 +60,9 @@
 - deleted_at: 리뷰 삭제 일시
 
 ## alert 
-- id: INT, PRIMARY KEY, 알림 아이디
-- user_id: INT, FOREIGN KEY (member 테이블의 id), 알림을 받을 유저 아이디
-- message: VARCHAR(255), 알림 메시지
-- created_at: DATETIME, 알림 생성 일시 (기본값: 현재 시각)
-- read_at: DATETIME, 알림 읽은 일시 (null: 읽지 않음)
+- id: 알림 아이디 (PK)
+- member_id: 알림을 받을 유저 아이디 (FK)
+- message: 알림 메시지
+- created_at: 알림 생성 일시 (기본값: 현재 시각)
+- updated_at: 알림 읽은 일시 (null: 읽지 않음)
 - deleted_at: 알람 삭제 일시
