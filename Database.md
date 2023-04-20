@@ -11,12 +11,20 @@
 ## problem
 - id: 문제 고유 번호 (PK)
 - member_id: 문제 작성자의 회원 고유 번호 (FK)
+- category_id: 문제 카테고리의 고유번호 (FK)
 - question: 문제 내용
 - answer: 문제 정답
 - type: 문제 유형 (선다형, OX형, 단답형, 서술형 등)
 - created_at: 문제 가입 일시 (기본값: 현재 시각)
 - updated_at: 문제 수정 일시
 - deleted_at: 문제 삭제 일시
+
+## category
+- id: 카테고리 고유 번호 (PK)
+- name: 카테고리 이름(NOT NULL)
+- created_at: 카테고리 가입 일시 (기본값: 현재 시각)
+- updated_at: 카테고리 수정 일시
+- deleted_at: 카테고리 삭제 일시
 
 ## choice
 - id: 보기 고유 번호 (PK)
